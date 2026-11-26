@@ -81,7 +81,7 @@ void main(uint2 pixel: SV_DispatchThreadID)
 
         // Add Emissive
         float3 directLight = bsdfProperties.emission;
-
+        outColor += directLight;
         //Eval ReSTIR DI
         /*
         float dist = 1.f;

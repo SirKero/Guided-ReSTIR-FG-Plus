@@ -646,9 +646,7 @@ void tracePath(RayDesc ray, inout PathData pd, inout PathReservoir pathReservoir
             break;
     }
 
-    // Finalize Reservoir
-    if (any(pathReservoir.F > 0))
-        pathReservoir.weight /= luminance(pathReservoir.F);
+    
 }
 
 [shader("miss")]
@@ -830,6 +828,12 @@ void generateCameraRay()
         ray.TMax = FLT_MAX;
         if (sampleNewDirection(sd, mi, pd, ray))
             tracePath(ray, pd, pathReservoir);
+
+        #if !IS_SHIFT
+        // Finalize Reservoir
+        if (any(pathReservoir.F > 0))
+            pathReservoir.weight /= luminance(pathReservoir.F);
+        #endif
     } else {
         // Set invalid RTXDI data
         gRTXDI.setInvalidSurfaceData(pixel);
